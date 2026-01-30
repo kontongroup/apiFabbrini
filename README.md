@@ -1,70 +1,144 @@
-# API - Fabbrini
-Utilizado para o gerenciamento da aplicação do Fabbrini.
+# Telehealth System
 
-Desenvolvido utilizando ExpressJS e MongoDB.
+This project is a full-stack telehealth system built with Angular on the frontend and ASP.NET Core on the backend. It includes features for appointment medical management and authentication.
 
-<img src='https://github.com/douglasshibata/fabbrini/blob/main/src/assets/logo.png' logo='Logo do Fabbrini' />
+## 🚀 Technologies Used
 
-Para rodar a aplicação 
+- **Frontend:** Angular + PrimeNG
+- **Backend:** ASP.NET Core + Identity + JWT
+- **DataBase:** PostgreSQL (or In-Memory Database for testing environment)
+- **Autenticação:** Identity + JWT
 
-Ter o Node.js instalado
-Para verificar a versão.
-```bash
-node -v
+## 🛠️ How to Run the Application
+
+## Docker
+
+1. Build
+
+```sh
+docker-compose up --build
 ```
 
-Ter o gerenciador de pacotes do Node.js que é o NPM.
-Para verificar a versão
-```bash
-npm -v
-```
-Copiar o .env.example para .env e configurar as variáveis
-```bash
-cp .env.example ~/Path/to/folder/.env
-```
-Adicione a url do MongoDB Atlas na variável MONGO_URL
-```bash
-MONGO_URL = mongodb+srv://<username>:<password>@host/<dbname>?options
+2. Parar os serviços:
+
+```sh
+docker-compose down
 ```
 
-Adicionar o hash secret para que seja providenciado um token válido
+3. Abra a aplicação:
 
-```bash
-secret = hash md5
+```sh
+http://localhost:4200
 ```
 
-Adicionar as credenciais de provedor de email para realizar o envio de email. 
-Utilizando a biblioteca do nodemailer e nodemailer-express-handlebars para realizar o envio de email e utilizar um template html para recuperação de senha
+4. API disponível em:
 
-```bash
-MAIL_HOST=
-MAIL_PORT=
-MAIL_USER=
-MAIL_PASS=
+```sh
+http://localhost:8080
 ```
 
-Adicionar a url do frontend para que seja enviado o email com o endereço correto.
-```bash
-FRONT_URL=
+5. Banco disponível em:
+
+```sh
+http://localhost:5432
 ```
 
-Baixar as dependencias
-```bash
-npm install 
+<!-- ## 1. Ou clone o repositório e rode localmente
+
+1. Clone o repositório
+
+2. Configure o Backend
+
+3. Instale o .NET SDK 8.0+
+
+4. Vá até a pasta da API
+
+```sh
+cd backend
 ```
 
-Para executar o Projeto
+5. Instale as dependências do projeto:
 
-```bash
-node src/server.js
-```
-ou 
-```bash
-npm run dev
+```sh
+dotnet build; dotnet restore
 ```
 
-Deploy no Heroku
-criar arquivo Procfile e adicionar 
-```bash
-web:npm start 
+6. Crie instância do postgreSQL via docker:
+
+```sh
+docker run --name contactSchedulerDb -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=contactSchedulerDb -p 5432:5432 -d postgres:17.2-alpine3.21
 ```
+
+7. Veja se status do container "contactSchedulerDb" está em execução:
+
+```sh
+docker ps
+```
+
+8. Aplique migrations no banco (execute um comando por linha via terminal):
+
+```sh
+dotnet clean; dotnet restore; dotnet build;
+dotnet-ef migrations add Initial
+dotnet-ef database update
+```
+
+9. Se estiver rodando via Visual Studio:
+
+```sh
+Add-Migration Initial
+Update-Database
+```
+
+10. Execute a API
+
+```sh
+dotnet run
+```
+
+11. Rodar testes (noutro terminal - opcional)
+
+```sh
+dotnet test
+```
+
+## Configure o Frontend
+
+1. Instale o Node.js e Angular CLI
+
+2. Navegue até a pasta do frontend
+
+```sh
+cd frontend
+```
+
+3. Instale as dependências
+
+```sh
+npm install
+```
+
+4. Rode o frontend
+
+```sh
+ng s -o
+```
+
+5. Rodar testes (noutro terminal)
+
+```sh
+ng test
+``` -->
+
+<!-- ## 🌐 Acesso Online
+
+- **Frontend:** (GitHub Pages)[https://link.com]
+- **Backend:** (Free ASP.NET Hosting)[https://link.com]  -->
+
+## ✅ Features
+
+- User Login and Registration
+- JWT Authentication
+- Contact CRUD (List, Add, Edit, Delete)
+- Favorite Contacts
+- Route Guards and HTTP Interceptors
